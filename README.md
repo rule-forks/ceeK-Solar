@@ -46,7 +46,7 @@ The times are not the original's, second for second. `sun` computes the sun's pl
 | Longyearbyen | 168 s | 1,715 s |
 | McMurdo | 58 s | 2,359 s |
 
-- test `SolarTests.isDaytimeIsFalseExactlyAtSunset`: the test expects the original's own sunset in London on 9 February 2017, 17:04:06, to be night. This package puts that sunset at 17:04:54, 40 seconds before the 17:05:34 of the test's own list of correct times, so the sun is still up at 17:04:06.
+- test `SolarTests.SolarTests.isDaytimeIsFalseExactlyAtSunset()`: the test expects the original's own sunset in London on 9 February 2017, 17:04:06, to be night. This package puts that sunset at 17:04:54, 40 seconds before the 17:05:34 of the test's own list of correct times, so the sun is still up at 17:04:06.
 - input `a high latitude`: beyond 45 degrees of latitude the sun can cross a horizon at a shallow angle, and the original's error then moves a time by many minutes, or finds an event on a day that has none, and misses one on a day that has it.
 - input `a year far from 2000`: the original takes no year into account, and before October 1582 Foundation counts its days in the Julian calendar, so its times drift from the sun. This package follows the Gregorian calendar (ISO 8601) and computes the sun for the year asked.
 
