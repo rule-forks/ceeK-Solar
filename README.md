@@ -1,76 +1,57 @@
-<div align="center">
-<img src="./solar-logo.png" />
-</div>
+# ceeK-Solar
 
-# Solar
+Building this package gives a work under the AGPL 3.0 (`LICENSE`) or under rule.codes' commercial licence, sold at https://rule.codes.
 
-[![SPM compatible](https://img.shields.io/badge/SPM-compatible-4BC51D.svg?style=flat)](https://swift.org/package-manager/) [![CI](https://github.com/ceeK/Solar/actions/workflows/ci.yml/badge.svg)](https://github.com/ceeK/Solar/actions/workflows/ci.yml)
-[![Swift Compatibility](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FceeK%2FSolar%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/ceeK/Solar)
-[![Platform Compatibility](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FceeK%2FSolar%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/ceeK/Solar)
-[![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/ceeK/Solar/blob/main/LICENSE)
+A fork of `ceeK/Solar`. Not affiliated with `ceeK`.
 
-A Swift micro library for generating Sunrise and Sunset times, requiring no network access.
+The API of [Solar](https://github.com/ceeK/Solar) 4.0.1, over rule.codes. The module is still `Solar`.
 
-Solar performs its calculations locally using an algorithm from the [United States Naval Observatory](http://edwilliams.org/sunrise_sunset_algorithm.htm).
+| Solar's name | What gives it here |
+|---|---|
+| `Solar`: sunrise, sunset and the civil, nautical and astronomical twilights | [sun](https://github.com/rule-codes/sun), after the United States Naval Observatory's Approximate Solar Coordinates |
+| The UTC date of `date` | [calendar](https://github.com/rule-codes/calendar), the Gregorian calendar |
 
-## Usage
+## Platforms
 
-Solar simply needs a date and a location specified as a latitude and longitude:
+Apple platforms only, from version 27: macOS, iOS, tvOS, watchOS and visionOS. `Solar`'s API shows `CLLocationCoordinate2D` of Apple's CoreLocation, so this package does not build or test on Linux, as the original does not.
 
-```swift
-let solar = Solar(for: someDate, coordinate: CLLocationCoordinate2D(latitude: 51.528308, longitude: -0.1340267))
-let sunrise = solar?.sunrise
-let sunset = solar?.sunset
-```
-
-We can also omit providing a date if we just need the sunrise and sunset for the current date and time:
+## Use it in place of Solar
 
 ```swift
-let solar = Solar(coordinate: CLLocationCoordinate2D(latitude: 51.528308, longitude: -0.1340267))
-let sunrise = solar?.sunrise
-let sunset = solar?.sunset
+// Solar's package
+.package(url: "https://github.com/ceeK/Solar.git", from: "4.0.0")
+.product(name: "Solar", package: "Solar")
+
+// This fork
+.package(url: "https://github.com/rule-forks/ceeK-Solar", branch: "main")
+.product(name: "Solar", package: "ceeK-Solar")
 ```
 
-Note that all dates are UTC. Don't forget to format your date into the appropriate timezone if required.
-
-### Types of sunrise and sunset
-
-There are several types of sunrise and sunset that Solar generates. They differ by how many degrees the sun lies below the horizon:
-
-- **Official** (~0°)
-
-- **Civil** (6° below horizon)
-
-- **Nautical** (12° below horizon)
-
-- **Astronomical** (18° below horizon)
-
-For more information, see https://www.timeanddate.com/astronomy/different-types-twilight.html
-
-## Convenience methods
-
-Solar also comes packaged with some convenience methods:
+The manifest also declares at least version 27 for each platform it builds for, because this package does:
 
 ```swift
-// Whether the location specified by the `latitude` and `longitude` is in daytime on `date`
-let isDaytime = solar.isDaytime
-
-// Whether the location specified by the `latitude` and `longitude` is in nighttime on `date`
-let isNighttime = solar.isNighttime
+platforms: [.macOS("27.0"), .iOS("27.0")]
 ```
 
-## Installation
+## What differs from Solar
 
-Solar is available through the Swift Package Manager. Add it to the `dependencies` value of your `Package.swift`:
+The times are not the original's, second for second. `sun` computes the sun's place for the date and finds the moment its altitude meets the horizon. The original uses a shorter method that takes the day of the year and no year. Against the Naval Observatory's tables for 2026, which give whole minutes, the largest difference of any sunrise, sunset or twilight in them was:
 
-```swift
-dependencies: [
-    .package(url: "https://github.com/ceeK/Solar.git", .upToNextMajor(from: "4.0.0"))
-]
-```
+| Place | This package | Solar 4.0.1 |
+|---|---|---|
+| Quito | 42 s | 51 s |
+| Sydney | 36 s | 73 s |
+| London | 54 s | 643 s |
+| Tromsø | 91 s | 1,303 s |
+| Longyearbyen | 168 s | 1,715 s |
+| McMurdo | 58 s | 2,359 s |
 
-Or in Xcode: **File ▸ Add Package Dependencies…** and enter `https://github.com/ceeK/Solar.git` as the package URL.
+- test `SolarTests.isDaytimeIsFalseExactlyAtSunset`: the test expects the original's own sunset in London on 9 February 2017, 17:04:06, to be night. This package puts that sunset at 17:04:54, 40 seconds before the 17:05:34 of the test's own list of correct times, so the sun is still up at 17:04:06.
+- input `a high latitude`: beyond 45 degrees of latitude the sun can cross a horizon at a shallow angle, and the original's error then moves a time by many minutes, or finds an event on a day that has none, and misses one on a day that has it.
+- input `a year far from 2000`: the original takes no year into account, and before October 1582 Foundation counts its days in the Julian calendar, so its times drift from the sun. This package follows the Gregorian calendar (ISO 8601) and computes the sun for the year asked.
 
-# License
+`Tests/Same Input` gives this package and Solar the same seeded input. It compares whether each time is there, whether the sun stands within 1.5 degrees of the horizon then, and on which day the time falls; it does not compare the times second by second.
 
-Solar is available under the MIT license. See the [LICENSE](LICENSE) file for details.
+## Licence
+
+This package's own code is AGPL 3.0 only, or under the commercial licence (`LICENSE-COMMERCIAL.md`). The original's licence and notice are in `LICENSE-MIT`, and each file of the original keeps its header.
