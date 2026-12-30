@@ -1,8 +1,8 @@
 # ceeK-Solar
 
-Building this package gives a work under the AGPL 3.0 (`LICENSE`) or under rule.codes' commercial licence, sold at https://rule.codes.
+A fork of [ceeK/Solar](https://github.com/ceeK/Solar) 4.0.1: its API over rule.codes' packages. Not affiliated with ceeK.
 
-A fork of `ceeK/Solar`. Not affiliated with `ceeK`.
+The original is the work of ceeK, under the MIT licence, and is available at the link above. Its code in this fork keeps that licence and its notice (`LICENSE-MIT`). rule.codes' own code is under the AGPL 3.0 only, so the package as a whole is under the AGPL 3.0 (`LICENSE`), or under the [commercial licence](https://rule.codes/licence), which is not on sale yet.
 
 The API of [Solar](https://github.com/ceeK/Solar) 4.0.1, over rule.codes. The module is still `Solar`.
 
@@ -52,6 +52,11 @@ The times are not the original's, second for second. `sun` computes the sun's pl
 
 `Tests/Same Input` gives this package and Solar the same seeded input. It compares whether each time is there, whether the sun stands within 1.5 degrees of the horizon then, and on which day the time falls; it does not compare the times second by second.
 
-## Licence
+## Notice
 
 This package's own code is AGPL 3.0 only, or under the commercial licence (`LICENSE-COMMERCIAL.md`). The original's licence and notice are in `LICENSE-MIT`, and each file of the original keeps its header.
+
+## License
+
+- rule.codes' own code: the AGPL 3.0 only (`LICENSE`), or the [commercial licence](https://rule.codes/licence), which is not on sale yet.
+- The original's code: the MIT licence (`LICENSE-MIT`).
